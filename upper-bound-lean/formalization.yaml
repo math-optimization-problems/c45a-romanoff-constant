@@ -1,0 +1,167 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Upper Bound C_45a < 4894/10000 on Romanoff's Constant"
+  description: >-
+    Lean 4.36.0 and Mathlib v4.36.0 formalization proving
+    RomanoffC45aUB.romanoffUpperDensity < 4894 / 10000 (= 0.4894) for Romanoff's
+    constant (C_45a in teorth/optimizationproblems). Combines a Newman-Zagier
+    Tauberian proof of the prime number theorem in arithmetic progressions
+    (upper-density form), exact 720-period residue-class factorization with
+    shift and coordinatewise-inverse reflection symmetry mod 1365, and a
+    128-bucket concave Jensen weighted-mean compression over two prime sets
+    (129 primes across 36 clusters for Case 1 and 64 primes across 16 clusters
+    for the other active orbit).
+  authors:
+    - "G. Du"
+  license: "CC-BY-NC-SA-4.0"
+  responsible_maintainers:
+    - "G. Du"
+
+classification:
+  arxiv:
+    - "math.NT"
+  msc2020:
+    - "11P32"
+    - "11N13"
+    - "11Y60"
+    - "11A07"
+
+sources:
+  - title: "Uber einige Satze der additiven Zahlentheorie"
+    authors:
+      - "N. P. Romanoff"
+    id: "doi:10.1007/bf01449161"
+    type: "paper"
+    location: "Math. Ann. 109 (1934), 668-678"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Foundational theorem establishing positive lower density of integers expressible as p + 2^k."
+  - title: "Simple Analytic Proof of the Prime Number Theorem"
+    authors:
+      - "D. J. Newman"
+    id: "doi:10.1080/00029890.1980.11995126"
+    type: "paper"
+    location: "Amer. Math. Monthly 87 (1980), 693-696"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    note: "Adapted to Dirichlet L-series in RomanoffUpperBound/PNTInAP_Newman.lean for the PNT-in-AP upper-density bound."
+  - title: "Newman's Short Proof of the Prime Number Theorem"
+    authors:
+      - "Don Zagier"
+    id: "doi:10.1080/00029890.1997.11990704"
+    type: "paper"
+    location: "Amer. Math. Monthly 104 (1997), 705-708"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    note: "Contour-integration Tauberian argument adapted in RomanoffUpperBound/PNTInAP_Newman.lean using rectangular contours."
+  - title: "On integers of the form p + 2^k"
+    authors:
+      - "Laurent Habsieger"
+      - "Xavier-Francois Roblot"
+    id: "doi:10.4064/aa122-1-4"
+    type: "paper"
+    location: "Acta Arith. 122 (2006), 45-50"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    note: "Finite-obstruction upper-density method for Romanoff's constant adapted here via 720-period factored base profiles and 128-bucket concave Jensen compression."
+  - title: "Romanoff's constant C_45a (teorth/optimizationproblems)"
+    authors:
+      - "Damek Davis"
+      - "Paata Ivanisvili"
+      - "Terence Tao"
+    id: "https://teorth.github.io/optimizationproblems/constants/45a.html"
+    type: "other"
+    location: "https://github.com/teorth/optimizationproblems/blob/main/constants/45a.md"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Problem catalog entry defining Romanoff's constant C_45a and tracking upper and lower bounds."
+
+related_formalizations:
+  - id: "https://github.com/math-optimization-problems/c45a-romanoff-constant/tree/7ef3a9e7b64395e9da8bfa2186b33d6decaa219f/lower-bound-lean"
+    relationship: "other"
+    note: >-
+      Companion lower-bound formalization (d >= 0.10834) by the same author in
+      the same repository (PALOMAR-2026-12-21-000024 v1).
+  - id: "https://github.com/math-optimization-problems/c45a-romanoff-constant/tree/17edc1fb552d61664141b60e2064767e0a1d2c07/r0-bound-disproof-lean"
+    relationship: "other"
+    note: >-
+      Companion finite-subsum refutation of Pintz (2006) Lemma 2'' by the same
+      author in the same repository (PALOMAR-2026-12-19-000209 v1).
+
+automation:
+  methods:
+    - method: "agent"
+      prompting_notes: >-
+        AI assistance was used for offline selection of the factored prime sets,
+        computation of the exact integer Jensen and base-profile certificate
+        tables, and Lean 4 formalization of the PNT-in-AP and CRT proofs.
+
+status:
+  scope: >-
+    Proves RomanoffC45aUB.romanoffUpperDensity < 4894 / 10000 in Solution.lean
+    without external analytic hypotheses, with zero sorry in Solution.lean and
+    all imported RomanoffUpperBound modules (Challenge.lean retains one sorry
+    placeholder for Comparator checking). Uses standard Lean axioms only, with
+    no native_decide and no import of Challenge from Solution.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "solution"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+
+fidelity:
+  divergences: >-
+    None on the proved inequality. Following the clarification in
+    teorth/optimizationproblems constants/45a.md, RomanoffC45aUB.romanoffUpperDensity
+    defines the upper asymptotic density limsup_{N -> infty} |{1 <= n <= N : n odd,
+    n = p + 2^k}| / N, which coincides with Romanoff's constant C_45a whenever
+    the asymptotic density exists and gives the intended upper-density bound
+    otherwise. The theorem certifies the rational upper bound 4894/10000 = 0.4894
+    (from exact rational certificate value 0.489398341661...).
+
+review:
+  status: "unreviewed"
+
+alignment:
+  namespace: "RomanoffC45aUB"
+  statements:
+    - source: "Upper asymptotic density of odd integers p + 2^k is strictly less than 4894/10000"
+      lean: "solution"
+      module: "Solution"
+      status: "proved"
+      note: "Proved directly in RomanoffUpperBound.romanoff_ub_4894 with no external analytic hypotheses."
+    - source: "Prime number theorem in arithmetic progressions (upper-density limsup bound)"
+      lean: "RomanoffUpperBound.primeCounting_ap_limsup_le"
+      module: "RomanoffUpperBound.PNTInAP_Newman"
+      status: "proved"
+      note: "Proved via rectangular-contour Newman-Zagier Tauberian argument on Mathlib Dirichlet L-functions."
+    - source: "Per-residue-class finite obstruction inequality aggregating mod-1365 refinements"
+      lean: "RomanoffUpperBound.romanoffUpperDensity_le_of_partition"
+      module: "RomanoffUpperBound.Obstruction"
+      status: "proved"
+      note: "Combines trivial odd-density and PNT-in-AP bounds across residue lifts."
+    - source: "Soundness of 128-bucket concave Jensen weighted-mean compression"
+      lean: "RomanoffUpperBound.jensenStep128_sound"
+      module: "RomanoffUpperBound.JensenZDP"
+      status: "proved"
+      note: "Proved via superadditivity of min over the 128-bucket nested product accumulator T128."
+    - source: "Exact 720-period CRT base factorization and multi-cluster Jensen upper bound"
+      lean: "RomanoffUpperBound.liftedSum_canon_le_dotEval256"
+      module: "RomanoffUpperBound.CRTCollapse"
+      status: "proved"
+      note: "Bridges liftedSum mod 1365 to exact integer dotEval256 evaluation using Real.log_two_gt_d9."
+
+acknowledgements: >-
+  Built on Lean 4.36.0 and Mathlib v4.36.0.
