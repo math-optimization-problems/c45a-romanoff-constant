@@ -11,8 +11,9 @@ project:
     (upper-density form), exact 720-period residue-class factorization with
     shift and coordinatewise-inverse reflection symmetry mod 1365, and a
     128-bucket concave Jensen weighted-mean compression over two prime sets
-    (129 primes across 36 clusters for Case 1 and 64 primes across 16 clusters
-    for the other active orbit).
+    (110 cluster primes, 129 primes total including the 19 base primes,
+    across 36 clusters for Case 1; 25 cluster primes, 44 primes total including
+    the 19 base primes, across 16 clusters for the other active orbit).
   authors:
     - "G. Du"
   license: "CC-BY-NC-SA-4.0"
@@ -34,10 +35,10 @@ sources:
       - "N. P. Romanoff"
     id: "doi:10.1007/bf01449161"
     type: "paper"
-    location: "Math. Ann. 109 (1934), 668-678"
+    location: "https://doi.org/10.1007/bf01449161"
     relationship: "background"
     author_endorsement: "not-contacted"
-    note: "Foundational theorem establishing positive lower density of integers expressible as p + 2^k."
+    note: "Foundational theorem (Math. Ann. 109 (1934), 668-678) establishing positive lower density of integers expressible as p + 2^k."
   - title: "Simple Analytic Proof of the Prime Number Theorem"
     authors:
       - "D. J. Newman"
@@ -67,15 +68,17 @@ sources:
     author_endorsement: "not-contacted"
     note: "Finite-obstruction upper-density method for Romanoff's constant adapted here via 720-period factored base profiles and 128-bucket concave Jensen compression."
   - title: "Romanoff's constant C_45a (teorth/optimizationproblems)"
-    authors:
-      - "Damek Davis"
-      - "Paata Ivanisvili"
-      - "Terence Tao"
+    contributors:
+      - name: "Damek Davis"
+        role: "maintainer"
+      - name: "Paata Ivanisvili"
+        role: "maintainer"
+      - name: "Terence Tao"
+        role: "maintainer"
     id: "https://teorth.github.io/optimizationproblems/constants/45a.html"
     type: "other"
     location: "https://github.com/teorth/optimizationproblems/blob/main/constants/45a.md"
     relationship: "background"
-    author_endorsement: "not-contacted"
     note: "Problem catalog entry defining Romanoff's constant C_45a and tracking upper and lower bounds."
 
 related_formalizations:
@@ -101,10 +104,8 @@ automation:
 status:
   scope: >-
     Proves RomanoffC45aUB.romanoffUpperDensity < 4894 / 10000 in Solution.lean
-    without external analytic hypotheses, with zero sorry in Solution.lean and
-    all imported RomanoffUpperBound modules (Challenge.lean retains one sorry
-    placeholder for Comparator checking). Uses standard Lean axioms only, with
-    no native_decide and no import of Challenge from Solution.
+    without external analytic hypotheses, using standard Lean axioms only.
+    Challenge.lean retains one sorry placeholder for Comparator checking.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
